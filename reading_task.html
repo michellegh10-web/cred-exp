@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅读与信息提取测试</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f5f7; color: #333; line-height: 1.8; padding: 20px; }
+        #task-container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; font-size: 22px;}
+        .page-indicator { text-align: center; color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        .text-content { font-size: 16px; text-indent: 2em; margin-bottom: 30px; min-height: 350px; }
+        .btn-container { text-align: center; margin-top: 20px; }
+        button { padding: 10px 30px; font-size: 16px; cursor: pointer; background-color: #3498db; color: white; border: none; border-radius: 5px; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+        #timeout-screen { display: none; text-align: center; padding: 60px 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        #timeout-screen h1 { color: #e74c3c; margin-bottom: 20px;}
+        #timeout-screen p { font-size: 18px; color: #555; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+<div id="task-container">
+    <h2>改变孩子成长环境可以影响两代人</h2>
+    <div class="page-indicator" id="page-info">第 1 / 4 页</div>
+    <div class="text-content" id="article-text">
+        <!-- 文本内容将由JS自动注入 -->
+    </div>
+    <div class="btn-container">
+        <button id="next-btn" onclick="nextPage()">下一页</button>
+    </div>
+</div>
+
+<div id="timeout-screen">
+    <h1>⚠️ 阅读时间结束</h1>
+    <p>您的当前阅读阶段已被系统自动暂停并记录。</p>
+    <p style="color: #e74c3c;">请勿刷新本页面！</p>
+    <p>请直接向下滚动屏幕，在问卷中继续回答后续问题。</p>
+</div>
+
+<script>
+    // 将文章精巧划分为 4 页
+    const pages = [
+        "如果一个孩子出生在高风险家庭，后来进入一个更稳定、有更多资源的家庭，他的人生轨迹会不会因此改变？<br><br>这个看似朴素的问题在科学研究中其实很难回答。因为孩子的成长结果从来不是由单一因素决定的。遗传、父母特征、家庭经济状况、教育资源、社区环境、同伴关系，以及很多看不见的偶然事件，都会共同影响一个人的心理健康、教育水平和社会功能。<br><br>最近，卡罗林斯卡医学院的一项研究，尝试用瑞典全国人口登记数据来回答这个问题。研究发现，那些出生于高风险家庭的孩子，如果早年被收养，进入一个整体上更有利的成长环境后，他们成年之后患精神疾病、犯罪、领取社会救济等风险都相对更低，同时，教育、认知和非认知能力等方面也相对更好。<br><br>更重要的是，研究还发现，这种家庭环境改变后所产生的影响，不仅体现在被收养者本人身上，在他们的子女一代中，也可以看到类似人生际遇的改善。",
+        
+        "<strong>家庭环境很重要</strong><br><br>当然，这并不意味着“收养”行为本身就是解决儿童困境的灵丹妙药。最新研究也不能证明，只要改变家庭环境，就一定能改变一个孩子的人生。但相关的整体数据确实提供了一个重要的线索：儿童早期成长环境的改变，可能带来长期而广泛的影响，甚至可能影响到下一代。<br><br>很多人都知道，童年经历会影响一个人的一生。比如，长期生活在压力很高、资源不足、照料不稳定的环境中，孩子更容易在心理健康、学习、行为和社会适应方面遇到困难。<br><br>但这里面有一个很关键的问题，我们看到的这些差异，究竟有多少是因为“环境”本身造成的？又有多少是因为家庭成员之间共享了遗传因素、社会背景和其他难以观察到的特征？比如，如果我们简单比较“被收养的人”和“没有被收养的人”，这个比较本身可能是不公平的。被收养的孩子很可能来自更高风险的原生家庭，也可能经历过不同程度的早期不稳定生活。",
+        
+        "因此，最新研究没有将这两类人做简单比较，而是使用了一种更接近自然实验的设计：比较出生在同一个家庭，后来因收养而成长环境不同的兄弟姐妹。这种一个人被收养，另一个留在原生家庭的研究设计，虽不能消除所有混杂因素，但至少可以帮助控制遗传因素和社会环境等家庭层面的共同背景，使成年后的结果更具可比性。<br><br>具体来看，这项研究基于瑞典全国登记数据，纳入了1950年至1980年出生、来自高风险家庭的兄弟姐妹，共计一万多人，并一直追踪到2020年。这里的“高风险家庭”，主要指亲生父母存在精神疾病、犯罪等相关问题的家庭。研究同时观察了这些人的子女一代，也就是第三代，以评估这种环境改变是否可能出现代际延伸。<br><br>结果显示，被收养者成年后诊断出精神疾病的比例约为30%，低于未被收养的兄弟姐妹的36%。类似地，被收养者犯罪定罪的风险以及领取社会救济的风险分别约26%和38%，也相应地低于一直待在出生家庭里的兄弟姐妹的约34%和49%。可见，这些差异不只出现在某一个指标上，而是横跨了心理健康、社会功能、教育和认知能力等多个方面。",
+        
+        "<strong>环境如何影响孩子</strong><br><br>此外，值得注意的是，科学研究讲的是风险和概率，童年虽然很重要，但并不是给人生下判决书。一个人在童年经历不利环境，并不意味着他未来一定会出现心理健康或社会功能问题；同样，一个孩子进入更好的环境，也不意味着所有风险都会消失。<br><br>人的发展是动态的，学校、朋友、伴侣、工作、社会支持、医疗资源，以及个人在不同阶段遇到的机会，都会继续影响人生轨迹。环境不是人生的全部剧本，但它可能会改变孩子拿到的“起手牌”，也会影响他们后来能接触到的资源、支持和机会。<br><br>具体到家庭环境，它不仅仅是指物质层面“家里是否有钱”，精神层面“父母有没有文化”，在儿童发展中，家庭环境往往包括很多东西，比如照料是否稳定，父母是否能提供情感支持，家庭压力是否长期过高，孩子是否能获得教育资源，是否生活在安全的社区，以及当孩子遇到问题时，身边是否有人及时回应。根据目前对儿童发展的研究，这些环境因素可能通过多种机制对一个孩子产生影响。"
+    ];
+
+    let currentPage = 0;
+    const textElement = document.getElementById('article-text');
+    const pageInfo = document.getElementById('page-info');
+    const nextBtn = document.getElementById('next-btn');
+
+    // 初始化第一页
+    textElement.innerHTML = pages[currentPage];
+
+    // 翻页逻辑
+    function nextPage() {
+        if (currentPage < pages.length - 1) {
+            currentPage++;
+            textElement.innerHTML = pages[currentPage];
+            pageInfo.innerText = `第 ${currentPage + 1} / 4 页`;
+            if (currentPage === pages.length - 1) {
+                nextBtn.innerText = "已是最后一页";
+                nextBtn.disabled = true;
+                nextBtn.style.backgroundColor = "#bdc3c7";
+            }
+            window.scrollTo(0, 0);
+        }
+    }
+
+    // 后台无感计时器：20000 毫秒 (20秒) 后执行强行切断
+    setTimeout(() => {
+        document.getElementById('task-container').style.display = 'none'; // 隐藏阅读界面
+        document.getElementById('timeout-screen').style.display = 'block'; // 显示结束提示
+    }, 20000);
+
+</script>
+</body>
+</html>
