@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能量消耗测试</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f9f9f9; padding-top: 50px; }
+        #task-container { background: white; max-width: 600px; margin: 0 auto; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #333; font-size: 24px; }
+        p { color: #666; font-size: 16px; margin-bottom: 30px; }
+        #click-btn { padding: 20px 50px; font-size: 24px; cursor: pointer; background-color: #f04e23; color: white; border: none; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: background 0.3s; }
+        #click-btn:active { background-color: #d03e1a; transform: translateY(2px); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        #result-container { display: none; margin-top: 20px; padding: 20px; background-color: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 8px; }
+        .code-box { font-size: 28px; font-weight: bold; color: #2e7d32; letter-spacing: 2px; margin: 15px 0; user-select: all; }
+        .instruction { color: #d32f2f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="task-container">
+    <div id="active-area">
+        <h1>请在接下来的 28 秒内，尽可能快地点击下方按钮！</h1>
+        <p>（测试正在进行中，请不要刷新页面）</p>
+        <button id="click-btn">🖱️ 点击燃烧能量</button>
+    </div>
+
+    <div id="result-container">
+        <h2>✅ 任务已完成！</h2>
+        <p>您的数据已生成，请**务必**复制下方的完成码，并将其填入问卷的下一道题中。</p>
+        <div class="code-box" id="completion-code"></div>
+        <p class="instruction">⚠️ 注意：如果未正确填写此码，您的数据将无法被记录，您将无法获得本次实验的报酬。</p>
+    </div>
+</div>
+
+<script>
+    let clickCount = 0;
+    let timeLimit = 28000; // 28秒
+    let hasStarted = false;
+
+    const btn = document.getElementById('click-btn');
+    const activeArea = document.getElementById('active-area');
+    const resultContainer = document.getElementById('result-container');
+    const codeDisplay = document.getElementById('completion-code');
+
+    btn.addEventListener('click', function() {
+        // 第一下点击时启动倒计时
+        if (!hasStarted) {
+            hasStarted = true;
+            setTimeout(endTask, timeLimit);
+        }
+        clickCount++;
+    });
+
+    function endTask() {
+        // 隐藏点击区域，显示结果区域
+        activeArea.style.display = 'none';
+        resultContainer.style.display = 'block';
+
+        // 生成专属完成码：固定前缀 'RD-' + 随机三位字母 + 点击总数
+        const randomLetters = Math.random().toString(36).substring(2, 5).toUpperCase();
+        const finalCode = `RD-${randomLetters}-${clickCount}`;
+        
+        codeDisplay.innerText = finalCode;
+    }
+</script>
+
+</body>
+</html>
